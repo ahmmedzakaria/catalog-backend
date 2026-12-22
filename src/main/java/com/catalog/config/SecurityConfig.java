@@ -1,7 +1,7 @@
 package com.catalog.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.catalog.api.ApiResponse;
+import com.catalog.dto.ApiResponse;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,6 +17,7 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(HttpSecurity http, ObjectMapper mapper) throws Exception {
         return http
             .authorizeHttpRequests(auth -> auth
+                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/v1/catalog/auth/csrf").permitAll()
                 .requestMatchers("/actuator/health/liveness", "/actuator/health/readiness").permitAll()
                 .anyRequest().denyAll())
             .exceptionHandling(errors -> errors
